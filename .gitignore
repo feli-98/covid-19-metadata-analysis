@@ -1,12 +1,6 @@
-# Ignore virtual environment
-venv/
-
-# Ignore Python cache
 __pycache__/
 *.pyc
+.env/
+venv/
 
-# Ignore Jupyter checkpoints
-.ipynb_checkpoints/
-
-# Ignore Streamlit logs
-*.log
+metadata.csv
