@@ -7,12 +7,12 @@ import re
 st.set_page_config(page_title="COVID-19 Metadata Explorer", layout="wide")
 
 st.title("🦠 COVID-19 Research Metadata Explorer")
-st.markdown("Explore trends in COVID-19 publications using metadata from scientific papers.")
+st.markdown("Explore trends in COVID-19 publications using a sample of scientific paper metadata.")
 
 # Load data
 @st.cache_data
 def load_data():
-    df = pd.read_csv("metadata.csv", low_memory=False)
+    df = pd.read_csv("metadata_sample.csv", low_memory=False)
     df['journal'] = df['journal'].fillna('Unknown')
     df_clean = df.dropna(subset=['title', 'publish_time']).copy()
     df_clean['publish_time'] = pd.to_datetime(df_clean['publish_time'], errors='coerce')
